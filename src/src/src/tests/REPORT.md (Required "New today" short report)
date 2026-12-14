@@ -1,0 +1,13 @@
+# Trade-Offs, Limits, and Next Improvements
+
+## Trade-Offs
+- **Lightweight MLP vs. CNN:** A flattened 2-layer MLP (`784 -> hidden_dim -> 10`) trains quickly and has minimal memory overhead, trading spatial 2D feature extraction for speed and simplicity.
+- **Deterministic sample generator vs. external download:** Using a seeded `28x28` digit sample generator keeps CI fast, reproducible, and immune to network/mirror outages, while trading real-world handwriting variation unless external MNIST files are supplied.
+
+## Limits
+- Flattening `28x28` inputs discards spatial translation invariance if digits are shifted, rotated, or noisy.
+- Small synthetic/sample batches are meant for pipeline verification and smoke testing rather than clinical-grade OCR accuracy.
+
+## Next Improvements
+- Add optional loading of local or cached MNIST tensors with train/validation accuracy metrics.
+- Add quantized model export and batch-size tuning benchmarks for higher throughput.
